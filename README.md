@@ -13,6 +13,8 @@ A machine learning-based SMS spam detection application built with Streamlit, NL
 
 ## 🛠️ Installation
 
+### Local Development
+
 1. **Clone the repository:**
    ```bash
    git clone <repository-url>
@@ -30,6 +32,18 @@ A machine learning-based SMS spam detection application built with Streamlit, NL
    ```
 
 4. **Open your browser** and navigate to `http://localhost:8501`
+
+### Cloud Deployment (Streamlit Cloud)
+
+1. **Push your code to GitHub**
+2. **Connect to Streamlit Cloud** and deploy from your repository
+3. **Use the main app.py** for deployment (includes error handling for NLTK issues)
+4. **Alternative**: Use `app_simple.py` if you encounter NLTK tokenization issues
+
+**Deployment Files Included:**
+- `packages.txt` - System dependencies
+- `.streamlit/config.toml` - Streamlit configuration
+- `app_simple.py` - Simplified version without NLTK tokenization
 
 ## 📊 Model Details
 
@@ -95,6 +109,25 @@ Feel free to contribute by:
 - Suggesting new features
 - Improving the UI/UX
 - Enhancing the model performance
+
+## 🔧 Troubleshooting
+
+### Common Deployment Issues
+
+**NLTK LookupError on Streamlit Cloud:**
+- The main `app.py` includes fallback mechanisms for NLTK data issues
+- If you still encounter problems, use `app_simple.py` which avoids NLTK tokenization
+- Ensure all files (`model.pkl`, `vectorizer.pkl`, `spam.csv`) are in the repository
+
+**Model Loading Errors:**
+- Check that `model.pkl` and `vectorizer.pkl` files are present
+- Ensure pickle files were created with compatible scikit-learn versions
+- Try retraining the model locally and re-uploading the pickle files
+
+**Performance Issues:**
+- The app uses Streamlit caching for better performance
+- NLTK data downloads are cached to avoid repeated downloads
+- Model loading is cached to improve response times
 
 ## 📄 License
 
